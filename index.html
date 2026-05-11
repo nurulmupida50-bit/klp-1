@@ -1,0 +1,158 @@
+HTML
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesan Rahasia</title>
+
+<style>
+    body{
+        margin:0;
+        font-family:Arial, sans-serif;
+        background:linear-gradient(135deg,#0f172a,#1e293b);
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        color:white;
+    }
+
+    .container{
+        width:350px;
+        background:rgba(255,255,255,0.08);
+        padding:25px;
+        border-radius:20px;
+        backdrop-filter:blur(10px);
+        box-shadow:0 10px 25px rgba(0,0,0,0.5);
+        text-align:center;
+    }
+
+    h1{
+        color:#7dd3fc;
+    }
+
+    textarea, input{
+        width:100%;
+        padding:12px;
+        margin-top:10px;
+        border:none;
+        border-radius:12px;
+        outline:none;
+        font-size:15px;
+        box-sizing:border-box;
+    }
+
+    textarea{
+        height:100px;
+        resize:none;
+    }
+
+    button{
+        margin-top:15px;
+        padding:12px 20px;
+        border:none;
+        border-radius:12px;
+        background:#38bdf8;
+        color:white;
+        font-size:16px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    button:hover{
+        transform:scale(1.05);
+    }
+
+    .hasil{
+        margin-top:20px;
+        background:rgba(255,255,255,0.05);
+        padding:15px;
+        border-radius:15px;
+        word-wrap:break-word;
+        min-height:50px;
+    }
+
+    .emoji{
+        font-size:22px;
+        line-height:1.8;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔐 Pesan Rahasia</h1>
+
+    <textarea id="pesan" placeholder="Tulis pesan rahasia..."></textarea>
+
+    <input type="password" id="kunci" placeholder="Masukkan kata kunci">
+
+    <button onclick="ubahPesan()">Ubah Jadi Rahasia</button>
+
+    <div class="hasil emoji" id="hasil">
+        Hasil pesan rahasia muncul di sini...
+    </div>
+
+    <br>
+
+    <input type="password" id="bukaKunci" placeholder="Masukkan kata kunci untuk membuka">
+
+    <button onclick="bukaPesan()">Buka Pesan</button>
+
+</div>
+
+<script>
+
+let pesanAsli = "";
+let kataKunci = "";
+
+const emojiList = ["😀","🎉","🚀","🌸","🔥","💎","⭐","🎧","🌙","🦋"];
+
+function ubahPesan(){
+
+    const pesan = document.getElementById("pesan").value;
+    const kunci = document.getElementById("kunci").value;
+
+    if(pesan === "" || kunci === ""){
+        alert("Isi pesan dan kata kunci dulu!");
+        return;
+    }
+
+    pesanAsli = pesan;
+    kataKunci = kunci;
+
+    let hasilRahasia = "";
+
+    for(let i=0; i<pesan.length; i++){
+
+        const randomEmoji =
+        emojiList[Math.floor(Math.random() * emojiList.length)];
+
+        hasilRahasia += randomEmoji;
+    }
+
+    document.getElementById("hasil").innerHTML = hasilRahasia;
+}
+
+function bukaPesan(){
+
+    const inputKunci =
+    document.getElementById("bukaKunci").value;
+
+    if(inputKunci === kataKunci){
+
+        document.getElementById("hasil").innerHTML =
+        "🔓 " + pesanAsli;
+
+    } else {
+
+        alert("❌ Kata kunci salah!");
+    }
+}
+
+</script>
+
+</body>
+</html>
